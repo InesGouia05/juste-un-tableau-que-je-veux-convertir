@@ -1,0 +1,504 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrapper { padding: 1.5rem 0.5rem; font-family: var(--font-sans); }
+h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th { font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; padding: 10px 11px; border: 0.5px solid var(--color-border-tertiary); vertical-align: middle; }
+td { padding: 8px 11px; border: 0.5px solid var(--color-border-tertiary); vertical-align: top; line-height: 1.6; color: var(--color-text-primary); }
+.dim-header td { font-weight: 500; font-size: 11.5px; letter-spacing: 0.04em; padding: 7px 11px; border: 0.5px solid var(--color-border-tertiary); }
+.label-cell { font-weight: 500; font-size: 11.5px; color: var(--color-text-secondary); white-space: nowrap; vertical-align: top; padding-top: 10px; width: 130px; }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 500; padding: 2px 7px; border-radius: var(--border-radius-md); margin-bottom: 3px; }
+.tag-blue { background:#E6F1FB; color:#0C447C; }
+.tag-coral { background:#FAECE7; color:#993C1D; }
+.tag-teal { background:#E1F5EE; color:#085041; }
+.tag-amber { background:#FAEEDA; color:#854F0B; }
+.tag-purple { background:#EEEDFE; color:#3C3489; }
+.tag-gray { background:#F1EFE8; color:#444441; }
+.tag-green { background:#EAF3DE; color:#27500A; }
+.tag-pink { background:#FBEAF0; color:#72243E; }
+.col-dim { background: var(--color-background-secondary); width: 138px; font-size: 12px; }
+ul { padding-left: 13px; }
+ul li { margin-bottom: 3px; }
+.note { font-size: 11px; color: var(--color-text-secondary); margin-top: 5px; font-style: italic; line-height: 1.5; }
+.nuance { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; padding: 5px 8px; border-left: 2px solid var(--color-border-secondary); line-height: 1.5; }
+.sep { border-top: 2px solid var(--color-border-primary) !important; }
+.source-t { font-size: 10px; color: var(--color-text-secondary); background: var(--color-background-secondary); padding: 1px 5px; border-radius: 3px; margin-left: 4px; vertical-align: middle; font-style: normal; }
+.warn { font-size: 11px; padding: 5px 9px; background: #FAEEDA; color: #854F0B; border-radius: var(--border-radius-md); margin-top: 6px; line-height: 1.5; }
+.preamble { margin-bottom: 1.2rem; padding: 10px 14px; border-left: 3px solid #7F77DD; background: #EEEDFE; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; }
+.preamble p { font-size: 12px; color: #3C3489; line-height: 1.6; margin-bottom: 4px; }
+.preamble p:last-child { margin-bottom: 0; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--color-text-secondary); }
+.leg-box { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+</style>
+
+<div class="wrapper">
+<h2 class="sr-only">Tableau enrichi et nuancé des corrélats topiques des troubles frontaux, organisé en dimensions anatomiques avec précisions cliniques, méthodologiques et limites des corrélations.</h2>
+
+<div class="preamble">
+  <p><strong>Mise en garde préliminaire (texte source)</strong> — Le terme « syndrome frontal » est l'un des plus galvaudés en neurologie comportementale. Le rapport entre site lésionnel et dysfonction cérébrale est plus vague pour les troubles frontaux que pour d'autres syndromes cognitifs (aphasie, amnésie). Presque toute perturbation aiguë de la fonction cérébrale peut provoquer des troubles de l'attention et des persévérations, indépendamment du type ou du site de la lésion. De plus, des syndromes frontaux typiques peuvent résulter d'une interruption des connexions avec le lobe frontal, sans lésion frontale propre. Les corrélations anatomocliniques présentées ci-dessous sont donc probabilistes et non strictement exclusives.</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="leg-box" style="background:#E6F1FB; border:0.5px solid #0C447C;"></div> Lésion droite / Pôle A</div>
+  <div class="legend-item"><div class="leg-box" style="background:#FAECE7; border:0.5px solid #993C1D;"></div> Lésion gauche / Pôle B</div>
+  <div class="legend-item"><div class="leg-box" style="background:#EEEDFE; border:0.5px solid #3C3489;"></div> Dorsolatéral</div>
+  <div class="legend-item"><div class="leg-box" style="background:#E1F5EE; border:0.5px solid #085041;"></div> Dorsomédian</div>
+  <div class="legend-item"><div class="leg-box" style="background:#EAF3DE; border:0.5px solid #27500A;"></div> Orbitofrontal</div>
+  <div class="legend-item"><div class="leg-box" style="background:#FAEEDA; border:0.5px solid #854F0B;"></div> Boucles / Dysconnexion</div>
+  <div class="legend-item"><div class="leg-box" style="background:#F1EFE8; border:0.5px solid #444441;"></div> Synthèse pédagogique</div>
+</div>
+
+<div class="table-scroll">
+<table>
+<thead>
+  <tr>
+    <th style="background:var(--color-background-secondary); width:138px;">Dimension anatomique</th>
+    <th style="background:var(--color-background-secondary); width:128px;">Aspect clinique</th>
+    <th style="background:#E6F1FB; color:#0C447C; width:195px;">Pôle A</th>
+    <th style="background:#FAECE7; color:#993C1D; width:195px;">Pôle B</th>
+    <th style="background:#F1EFE8; color:#444441; min-width:155px;">Notes cliniques &amp; nuances</th>
+  </tr>
+</thead>
+<tbody>
+
+<!-- PRÉAMBULE CLINIQUE GÉNÉRAL -->
+<tr class="dim-header">
+  <td colspan="5" style="background:#F1EFE8; color:#444441; font-size:11.5px;">
+    <span class="tag tag-gray">Contexte général</span>&nbsp; Manifestations communes à de nombreuses atteintes frontales — non spécifiques d'une région précise
+  </td>
+</tr>
+<tr>
+  <td class="col-dim" rowspan="2" style="font-weight:500; vertical-align:top; padding-top:9px;">
+    <span class="tag tag-gray" style="margin-bottom:5px; display:block; width:fit-content;">Transversal</span>
+    Manifestations pouvant survenir dans toute atteinte cérébrale aiguë ou frontale diffuse
+  </td>
+  <td class="label-cell">Troubles non spécifiques fréquents</td>
+  <td colspan="2">
+    <ul>
+      <li><strong>Troubles de l'attention</strong> et <strong>persévérations</strong> : peuvent apparaître dans presque toute perturbation aiguë de la fonction cérébrale, quel que soit le type ou le site de la lésion</li>
+      <li><strong>Sensibilité aux interférences</strong> : tendance à être distrait par des stimuli non pertinents</li>
+    </ul>
+    <div class="nuance">Ces manifestations ne permettent donc pas, à elles seules, de localiser une lésion frontale.</div>
+  </td>
+  <td>Ces symptômes ont une valeur localisatrice limitée. Leur présence justifie une exploration systématique, mais ne signe pas le « syndrome frontal ».</td>
+</tr>
+<tr>
+  <td class="label-cell">Comportement d'utilisation</td>
+  <td colspan="2">
+    Saisie automatique et utilisation des objets présents dans l'environnement immédiat du patient, en réponse à des stimulations sensorielles environnementales, sans lien avec un contexte spécifique — le patient utilise tout objet disponible.
+  </td>
+  <td>Non lié à un contexte particulier (démontré empiriquement). Reflet d'une libération du contrôle frontal sur les activations comportementales automatiques.</td>
+</tr>
+
+<!-- DIM 1 -->
+<tr class="dim-header sep">
+  <td colspan="5" style="background:#E6F1FB; color:#0C447C; font-size:11.5px;">
+    <span class="tag tag-blue">Dimension 1</span>&nbsp; Droite — Gauche &nbsp;·&nbsp; Spécialisation hémisphérique &nbsp;·&nbsp; <em>Corrélations statistiquement significatives mais difficiles à prédire individuellement</em>
+  </td>
+</tr>
+<tr>
+  <td class="col-dim" rowspan="5" style="font-weight:500; vertical-align:top; padding-top:9px;">
+    <span class="tag tag-blue" style="margin-bottom:5px; display:block; width:fit-content;">Droite vs Gauche</span>
+    Aires de Brodmann 6, 8, 24 (prémoteur, cingulum ant.) pour les lésions post. ; régions dorsolatérales rostrales pour les lésions ant.
+    <div class="nuance" style="margin-top:6px;">Les différences émotionnelles D/G sont « hautement significatives » chez de nombreux patients (réf. 647, 742) mais restent difficiles à prédire individuellement.</div>
+  </td>
+  <td class="label-cell">Espace / Négligence</td>
+  <td>
+    <span class="tag tag-blue">Lésion droite</span><br>
+    Héminégligence spatiale <strong>gauche</strong> — manque d'exploration spatiale. Lésions postérieures (prémoteur + cingulum ant.)
+  </td>
+  <td>
+    <span class="tag tag-coral">Lésion gauche</span><br>
+    Atteinte spatiale moins fréquente (spécialisation hémisphérique droite pour l'espace)
+  </td>
+  <td>Voir chapitre 5 sur le syndrome d'héminégligence. La négligence peut survenir sans lésion pariétale associée.</td>
+</tr>
+<tr>
+  <td class="label-cell">Langage</td>
+  <td>
+    <span class="tag tag-blue">Lésion droite</span><br>
+    Hyperverbalisation (logorrhée) ; diminution de la fluence <em>non verbale / figurative</em> (lésions rostrales dorsolatérales)
+  </td>
+  <td>
+    <span class="tag tag-coral">Lésion gauche</span><br>
+    Aphasie — notamment aphasie transcorticale motrice (= défaut d'initiation du langage) ; fluence verbale diminuée ; initiation langagière inhibée (lésions rostrales)
+  </td>
+  <td>
+    En cas de dysfonction sévère, la spécificité de modalité disparaît : les deux types d'initiation (verbale et figurative) sont altérés quel que soit le côté.
+  </td>
+</tr>
+<tr>
+  <td class="label-cell">Initiation</td>
+  <td>
+    <span class="tag tag-blue">Lésion droite</span><br>
+    Diminution de l'initiation <em>figurative</em> (fluence non verbale) — surtout lésions rostrales dorsolatérales
+  </td>
+  <td>
+    <span class="tag tag-coral">Lésion gauche</span><br>
+    Diminution de l'initiation <em>verbale</em> (fluence verbale) — surtout lésions rostrales dorsolatérales
+  </td>
+  <td>Cette dissociation s'efface dans les atteintes sévères ou étendues.</td>
+</tr>
+<tr>
+  <td class="label-cell">Conséquences émotionnelles</td>
+  <td>
+    <span class="tag tag-blue">Lésion droite</span><br>
+    Comportement de type <strong>maniaque</strong>, peu réfléchi, voire chaotique ; hyperverbalisation<br>
+    <div class="warn">Attention : l'hyperverbalisation et l'aspect « insouciant » n'excluent pas une dépression sous-jacente réelle. L'affect apparent ≠ humeur réelle (mood).</div>
+  </td>
+  <td>
+    <span class="tag tag-coral">Lésion gauche</span><br>
+    <strong>Dépression</strong> fréquente ; ralentissement psychomoteur ; anosognosie initiale souvent suivie secondairement d'une dépression avec grande souffrance
+  </td>
+  <td>
+    Différence statistiquement significative dans de nombreux cas, mais difficile à prédire individuellement. Dépend aussi du stade évolutif. Un patient hémiplégique peut paraître insouciant (anosognosie) tout en souffrant d'une dépression grave.
+  </td>
+</tr>
+<tr>
+  <td class="label-cell">Résumé tendanciel</td>
+  <td colspan="2" style="background:var(--color-background-secondary);">
+    <strong>Lésion droite (tendance) :</strong> fonctions spatiales altérées + comportement de type maniaque<br>
+    <strong>Lésion gauche (tendance) :</strong> troubles du langage + ralentissement + dépression
+  </td>
+  <td><span class="tag tag-gray">Synthèse pédagogique</span><br>Ces tendances générales souffrent d'importantes exceptions individuelles. Les corrélations sont probabilistes.</td>
+</tr>
+
+<!-- DIM 2 -->
+<tr class="dim-header sep">
+  <td colspan="5" style="background:#FAECE7; color:#993C1D; font-size:11.5px;">
+    <span class="tag tag-coral">Dimension 2</span>&nbsp; Postérieur — Frontopolaire &nbsp;·&nbsp; Mesurabilité &amp; spécificité du déficit
+  </td>
+</tr>
+<tr>
+  <td class="col-dim" rowspan="4" style="font-weight:500; vertical-align:top; padding-top:9px;">
+    <span class="tag tag-coral" style="margin-bottom:5px; display:block; width:fit-content;">Post. vs Frontopolaire</span>
+    Gradient antéropostérieur intra-frontal. Non une opposition stricte, mais un continuum de spécificité et de mesurabilité.
+  </td>
+  <td class="label-cell">Mesurabilité du déficit</td>
+  <td>
+    <span class="tag tag-coral">Postérieur</span><br>
+    Déficits bien mesurables par les tests neuropsychologiques standardisés
+  </td>
+  <td>
+    <span class="tag tag-amber">Frontopolaire</span><br>
+    Déficits difficiles à mesurer ; l'examen neuropsychologique peut conclure à des résultats dans la norme, même en présence d'un handicap social invalidant
+  </td>
+  <td>Paradoxe clinique fréquent : lésion frontopolaire avec bilan neuropsychologique normal mais vie sociale et professionnelle profondément perturbée.</td>
+</tr>
+<tr>
+  <td class="label-cell">Spécificité de modalité</td>
+  <td>
+    <span class="tag tag-coral">Postérieur</span><br>
+    Spécifique : aphasie (gauche), héminégligence (droite), troubles de l'initiation motrice ou langagière
+  </td>
+  <td>
+    <span class="tag tag-amber">Frontopolaire</span><br>
+    Non spécifique : surtout trouble de la personnalité, sans déficit cognitif isolable
+  </td>
+  <td></td>
+</tr>
+<tr>
+  <td class="label-cell">Personnalité</td>
+  <td>
+    <span class="tag tag-coral">Postérieur</span><br>
+    Personnalité généralement préservée
+  </td>
+  <td>
+    <span class="tag tag-amber">Frontopolaire</span><br>
+    Modifications invalidantes : inadaptation sociale, difficultés professionnelles, isolement, perte de flexibilité comportementale — sans déficit cognitif mesurable
+  </td>
+  <td>
+    <span class="note">Cas illustratif (Fig. 3.9) : traumatisme craniocérébral → contusion orbitofrontale (frontopolaire) gauche → comportement social inadapté (rigidité, perte d'adaptation hiérarchique), difficultés professionnelles majeures, bilan neuropsychologique normal chez un patient d'intelligence supérieure.</span>
+  </td>
+</tr>
+<tr>
+  <td class="label-cell">Importance de l'anamnèse</td>
+  <td>
+    <span class="tag tag-coral">Postérieur</span><br>
+    Examen clinique souvent suffisant pour objectiver le déficit
+  </td>
+  <td>
+    <span class="tag tag-amber">Frontopolaire</span><br>
+    Anamnèse auprès de l'entourage (famille, collègues) indispensable — seule source fiable pour objectiver les modifications de personnalité
+  </td>
+  <td>Toute modification de personnalité à l'âge adulte doit faire évoquer une lésion frontale, même en l'absence de déficit cognitif objectivable.</td>
+</tr>
+
+<!-- DIM 3 -->
+<tr class="dim-header sep">
+  <td colspan="5" style="background:#E1F5EE; color:#085041; font-size:11.5px;">
+    <span class="tag tag-teal">Dimension 3</span>&nbsp; Dorsomédian — Orbitofrontal &nbsp;·&nbsp; Inhibition de l'élan vs Désinhibition &nbsp;·&nbsp; <em>Deux profils qui peuvent se chevaucher dans les formes étendues</em>
+  </td>
+</tr>
+<tr>
+  <td class="col-dim" rowspan="6" style="font-weight:500; vertical-align:top; padding-top:9px;">
+    <span class="tag tag-teal" style="margin-bottom:4px; display:block; width:fit-content;">Dorsomédian</span>
+    Cingulum ant. + AMS<br>(Brodmann 24, 32, méd. 6 &amp; 8)
+    <br><br>
+    <span class="tag tag-green" style="margin-bottom:4px; display:block; width:fit-content;">Orbitofrontal</span>
+    Aire 10 + connexions limbiques (amygdale, hippocampe via striatum ventral)
+    <div class="nuance" style="margin-top:6px;">Ce n'est pas une opposition binaire stricte : les formes sévères peuvent combiner des aspects des deux profils.</div>
+  </td>
+  <td class="label-cell">Initiation motrice &amp; verbale</td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian</span><br>
+    Diminution sévère → <strong>mutisme akinétique</strong> (forme maximale) : patient éveillé, sans aucun élan, immobile, muet, comportement totalement passif, aucun mouvement ciblé
+  </td>
+  <td>
+    <span class="tag tag-green">Orbitofrontal</span><br>
+    Hyperactivité, agitation, comportement impulsif, actions précipitées ; désinhibition comportementale
+  </td>
+  <td>
+    Résumé (texte source) : lésions dorsomédianes = diminution de l'initiation ; lésions orbitofrontales = désinhibition, hyperactivité, agitation. Ces formes peuvent coexister dans les atteintes étendues.
+  </td>
+</tr>
+<tr>
+  <td class="label-cell">Comportement &amp; personnalité</td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian</span><br>
+    Apathie, indifférence, passivité, persévérations fréquentes
+  </td>
+  <td>
+    <span class="tag tag-green">Orbitofrontal</span><br>
+    Impulsivité, manque d'intelligence sociale, difficulté à se mettre à la place d'autrui (théorie de l'esprit ↓), prise de décisions irréfléchies ou risquées (gambling task ↓), distractibilité marquée
+  </td>
+  <td>
+    <div class="nuance">La désinhibition franche et le comportement maniaque sont davantage observés dans les pathologies dégénératives étendues (dégénérescence frontotemporale, chap. 9) que dans les lésions orbitofrontales focales. Cette distinction est importante et explicitement soulignée dans le texte.</div>
+  </td>
+</tr>
+<tr>
+  <td class="label-cell">Désinhibition : lésion focale vs étendue</td>
+  <td colspan="2">
+    <ul>
+      <li><strong>Lésion orbitofrontale focale :</strong> profil clinique plus subtil — troubles de personnalité, impulsivité, déficit de ToM, prise de risque accrue ; désinhibition franche moins systématique</li>
+      <li><strong>Pathologie dégénérative étendue (DFT) :</strong> désinhibition majeure, comportement maniaque, distractibilité sévère plus caractéristiques</li>
+    </ul>
+  </td>
+  <td>Distinction explicitement faite dans le texte source. Éviter d'attribuer automatiquement la désinhibition franche aux lésions focales orbitofrontales.</td>
+</tr>
+<tr>
+  <td class="label-cell">Mémoire</td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian</span><br>
+    Mémoire largement préservée (sauf dans les formes très étendues)
+  </td>
+  <td>
+    <span class="tag tag-green">Orbitofrontal</span><br>
+    Troubles mnésiques sévères possibles : <strong>confabulations spontanées</strong>, désorientation, trouble du rappel, incapacité à adapter pensées et actions au présent
+  </td>
+  <td>Les déficits mnésiques orbitofrontaux sont discutés au chapitre des troubles mnésiques (p. 131). Liés à la proximité anatomique avec les structures limbiques.</td>
+</tr>
+<tr>
+  <td class="label-cell">Orientation temporelle</td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian</span><br>
+    Généralement préservée dans les tâches expérimentales
+  </td>
+  <td>
+    <span class="tag tag-green">Orbitofrontal</span><br>
+    Perturbée (confabulation, désorientation temporelle, incapacité à ancrer les pensées dans le présent)
+  </td>
+  <td>
+    <span class="note">Des troubles de l'orientation temporelle ont aussi été mis en évidence expérimentalement lors de lésions dorsolatérales, mais sans retentissement sur l'adaptation à la réalité (réf. 381, 597).</span>
+  </td>
+</tr>
+<tr>
+  <td class="label-cell">Résumé tendanciel</td>
+  <td colspan="2" style="background:var(--color-background-secondary);">
+    <strong>Dorsomédian (tendance) :</strong> diminution de l'initiation, apathie, mutisme akinétique dans les formes sévères<br>
+    <strong>Orbitofrontal (tendance) :</strong> désinhibition, hyperactivité, agitation, impulsivité, troubles de personnalité et mnésiques
+  </td>
+  <td><span class="tag tag-gray">Synthèse pédagogique</span><br>Profils qui se chevauchent fréquemment, surtout dans les atteintes étendues. L'opposition est heuristique, non absolue.</td>
+</tr>
+
+<!-- DIM 4 -->
+<tr class="dim-header sep">
+  <td colspan="5" style="background:#EEEDFE; color:#3C3489; font-size:11.5px;">
+    <span class="tag tag-purple">Dimension 4</span>&nbsp; Dorsolatéral — Dorsomédian &amp; Orbitofrontal &nbsp;·&nbsp; Traitement cognitif conceptuel vs Modulation de l'élan
+  </td>
+</tr>
+<tr>
+  <td class="col-dim" rowspan="4" style="font-weight:500; vertical-align:top; padding-top:9px;">
+    <span class="tag tag-purple" style="margin-bottom:4px; display:block; width:fit-content;">Dorsolatéral</span>
+    Aires 9 &amp; 10 (convexité préfrontale) = aire associative la plus élevée — intègre les étapes d'une action vers un but, même sur durées prolongées
+    <div class="nuance" style="margin-top:6px;">Confirmé par de nombreuses études en imagerie fonctionnelle (tâches de mémoire de travail).</div>
+  </td>
+  <td class="label-cell">Cognition supérieure</td>
+  <td>
+    <span class="tag tag-purple">Dorsolatéral</span><br>
+    Troubles de la <strong>reconnaissance de concepts</strong>, du séquençage, de la planification d'action complexe ; difficultés à réaliser des associations complexes
+  </td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian / Orbitofrontal</span><br>
+    Trouble de la <strong>modulation de l'élan</strong> (plutôt que trouble cognitif conceptuel au premier plan)
+  </td>
+  <td>Le cortex dorsolatéral préfrontal est décrit comme l'aire associative la plus élevée, permettant d'intégrer les étapes d'une action sur la durée.</td>
+</tr>
+<tr>
+  <td class="label-cell">Flexibilité cognitive</td>
+  <td>
+    <span class="tag tag-purple">Dorsolatéral</span><br>
+    Manque de flexibilité cognitive, persévérations, sensibilité aux interférences
+  </td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian / Orbitofrontal</span><br>
+    Flexibilité moins directement touchée au premier plan (sauf lésions étendues)
+  </td>
+  <td></td>
+</tr>
+<tr>
+  <td class="label-cell">Mémoire de travail</td>
+  <td>
+    <span class="tag tag-purple">Dorsolatéral</span><br>
+    Troubles de la mémoire de travail (mémoire à court terme) — activé dans les paradigmes de manipulation d'informations en mémoire de travail (imagerie fonctionnelle, réf. 189)
+  </td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian / Orbitofrontal</span><br>
+    Moins directement impliqués dans la mémoire de travail (sauf via les boucles fronto-sous-corticales)
+  </td>
+  <td>Détaillé au chapitre des troubles mnésiques (p. 129).</td>
+</tr>
+<tr>
+  <td class="label-cell">Initiation</td>
+  <td>
+    <span class="tag tag-purple">Dorsolatéral</span><br>
+    Souvent diminuée (fait partie du syndrome préfrontal dorsolatéral)
+  </td>
+  <td>
+    <span class="tag tag-teal">Dorsomédian</span> : absente / très réduite (mutisme akinétique)<br>
+    <span class="tag tag-green">Orbitofrontal</span> : désinhibée, hyperactivité, agitation
+  </td>
+  <td>Ces profils d'initiation distincts sont le principal critère différentiel entre la Dimension 3 et la Dimension 4.</td>
+</tr>
+
+<!-- DIM 5 -->
+<tr class="dim-header sep">
+  <td colspan="5" style="background:#FAEEDA; color:#854F0B; font-size:11.5px;">
+    <span class="tag tag-amber">Dimension 5</span>&nbsp; Boucles fronto-sous-corticales &nbsp;·&nbsp; Dysconnexion frontale sans lésion corticale frontale propre
+  </td>
+</tr>
+<tr>
+  <td class="col-dim" rowspan="7" style="font-weight:500; vertical-align:top; padding-top:9px;">
+    <span class="tag tag-amber" style="margin-bottom:5px; display:block; width:fit-content;">5 boucles</span>
+    Cortex préfrontal → striatum (noyau caudé, putamen) → globus pallidus + substantia nigra → thalamus → retour cortex frontal.
+    <div class="warn" style="margin-top:6px;">Une interruption à n'importe quel point d'une boucle peut produire un syndrome frontal typique, sans lésion du cortex frontal lui-même. Un dysfonctionnement frontal typique ne prouve donc PAS une lésion frontale.</div>
+  </td>
+  <td class="label-cell">Boucle motrice</td>
+  <td colspan="2">
+    AMS + cortex prémoteur &amp; moteur → <strong>putamen</strong> → pallidum/substantia nigra → thalamus (noyaux VL, VA, CM) → retour cortex
+  </td>
+  <td>Programmation motrice. Atteinte dans les syndromes parkinsoniens.</td>
+</tr>
+<tr>
+  <td class="label-cell">Boucle oculomotrice</td>
+  <td colspan="2">
+    Aire visuelle frontale (aire 8) + cortex pariétal, préfrontal post. → <strong>noyau caudé</strong> → thalamus (VA, dorsomédian) → retour cortex
+  </td>
+  <td>Contrôle des saccades et de l'exploration visuelle.</td>
+</tr>
+<tr>
+  <td class="label-cell">Boucle dorsolatérale préfrontale</td>
+  <td colspan="2">
+    Convexité préfrontale (aires 9 &amp; 10) → <strong>tête du noyau caudé (dorsolatéral)</strong> → pallidum (lat. dorsomédian) → thalamus (VA, dorsomédian) → substantia nigra (rostrale) → retour cortex
+  </td>
+  <td>Sous-tend les fonctions exécutives et cognitives supérieures. Son interruption génère un syndrome frontal cognitif.</td>
+</tr>
+<tr>
+  <td class="label-cell">Boucle latérale orbitofrontale</td>
+  <td colspan="2">
+    Aire 10 → <strong>noyau caudé (ventromédial)</strong> → pallidum (méd. dorsomédian) → thalamus (VA, dorsomédian) → substantia nigra (rostromédiale) → retour cortex
+  </td>
+  <td>Impliquée dans la personnalité et le comportement social.</td>
+</tr>
+<tr>
+  <td class="label-cell">Boucle cingulaire antérieure</td>
+  <td colspan="2">
+    Aire 24 → <strong>striatum ventral limbique</strong> (nucleus accumbens, etc.) → pallidum (rostrolatéral) → thalamus (noyau dorsomédian) → substantia nigra (rostrodorsale) → retour cortex<br>
+    <span style="font-size:11px; color:var(--color-text-secondary);">Fortement connecté à l'amygdale et à l'hippocampe (structures médiotemporales)</span>
+  </td>
+  <td>Contrôle de l'initiation et de la motivation. Lien avec la mémoire émotionnelle et les structures limbiques.</td>
+</tr>
+<tr>
+  <td class="label-cell">Sites de dysconnexion connus</td>
+  <td colspan="2">
+    <ul>
+      <li><strong>Thalamus</strong> (noyau dorsomédian) : syndrome de Gayet-Wernicke-Korsakoff (lésion thalamique, cortex frontal souvent intact) ; infarctus thalamique</li>
+      <li><strong>Capsule interne</strong> (genou) : infarctus → syndrome frontal pur, sans atteinte motrice associée</li>
+      <li><strong>Striatum</strong> : chorée de Huntington, ophtalmoplégie supranucléaire progressive, autres syndromes parkinsoniens</li>
+      <li><strong>Mésencéphale antérieur</strong> : dysconnexion <strong>réticulofrontale</strong> = absence d'activation du cortex frontal par le système réticulaire ascendant (SRAA) → troubles attentionnels sévères post-traumatiques (mécanisme décisif dans les TC)</li>
+      <li><strong>Cervelet</strong> (lobe post. caudal + vermis) : syndrome cognitivo-affectif cérébelleux → troubles exécutifs, de la planification, de la flexibilité mentale, de l'abstraction, de la mémoire de travail ; modifications de personnalité (affect émoussé, désinhibition, légers troubles du langage)</li>
+    </ul>
+  </td>
+  <td>
+    <div class="nuance">Le syndrome frontal cognitivo-affectif cérébelleux illustre particulièrement bien le principe : des lésions strictement cérébelleuses peuvent produire un tableau frontal complet, sans aucune atteinte frontale directe.</div>
+  </td>
+</tr>
+<tr>
+  <td class="label-cell">Troubles attentionnels post-TC</td>
+  <td colspan="2">
+    Les troubles sévères de l'attention consécutifs à un traumatisme craniocérébral s'expliquent en grande partie par une <strong>dysconnexion réticulofrontale</strong> : l'activation du cerveau frontal par le système réticulaire ascendant est interrompue au niveau du mésencéphale antérieur, sans nécessiter de lésion frontale directe.
+  </td>
+  <td>Ce mécanisme est « décisif » selon le texte source pour expliquer les déficits attentionnels post-TC, souvent confondus avec un syndrome frontal d'origine corticale.</td>
+</tr>
+
+<!-- SYNTHÈSE : 3 syndromes -->
+<tr class="dim-header sep">
+  <td colspan="5" style="background:#F1EFE8; color:#444441; font-size:11.5px;">
+    <span class="tag tag-gray">Synthèse</span>&nbsp; Trois syndromes comportementaux classiques — base anatomique distincte, mais chevauchements fréquents en pratique <span class="source-t">Tableau 3-III + texte</span>
+  </td>
+</tr>
+<tr>
+  <td class="col-dim" style="font-weight:500; vertical-align:top; padding-top:9px;">
+    <span class="tag tag-gray" style="margin-bottom:5px; display:block; width:fit-content;">3 syndromes</span>
+    Classification comportementale en 3 entités (réf. 180). En pratique, les formes pures sont moins fréquentes que les formes mixtes ou combinées.
+  </td>
+  <td class="label-cell">Syndrome préfrontal dorsolatéral</td>
+  <td colspan="2">
+    <ul>
+      <li>Difficulté de reconnaissance de concepts</li>
+      <li>Manque de flexibilité cognitive</li>
+      <li>Mauvaise planification cognitive</li>
+      <li>Diminution fréquente de l'initiation</li>
+      <li>Troubles de la mémoire de travail</li>
+      <li>Persévérations, sensibilité aux interférences</li>
+    </ul>
+  </td>
+  <td>Le mieux corrélé aux tests neuropsychologiques standards (WCST, fluences, tours de Hanoï). Souvent mesurable et objectivable.</td>
+</tr>
+<tr>
+  <td></td>
+  <td class="label-cell">Syndrome orbitofrontal</td>
+  <td colspan="2">
+    <ul>
+      <li>Troubles de la personnalité au premier plan</li>
+      <li>Actions impulsives, comportement peu réfléchi</li>
+      <li>Manque d'intelligence sociale</li>
+      <li>Théorie de l'esprit perturbée (difficulté à inférer les états mentaux d'autrui)</li>
+      <li>Prise de décisions risquées ou irréfléchies (gambling task ↓)</li>
+      <li>Possibles confabulations et désorientation (formes sévères)</li>
+    </ul>
+    <div class="nuance">Dans les lésions focales, le bilan neuropsychologique est souvent dans la norme ; le handicap est surtout social et professionnel.</div>
+  </td>
+  <td>La désinhibition franche et le comportement maniaque sont surtout présents dans les formes dégénératives étendues, moins dans les lésions focales.</td>
+</tr>
+<tr>
+  <td></td>
+  <td class="label-cell">Syndrome cingulaire antérieur</td>
+  <td colspan="2">
+    <ul>
+      <li>Forme sévère : <strong>mutisme akinétique</strong> — patient éveillé, sans élan, immobile, muet</li>
+      <li>Formes moins sévères : apathie, indifférence</li>
+      <li>Persévérations fréquentes</li>
+      <li>Continuum de sévérité : du mutisme akinétique complet à l'apathie légère</li>
+    </ul>
+  </td>
+  <td>Distinction fondamentale d'avec l'orbitofrontal : ici l'initiation est absente ; là elle est incontrôlée / désinhibée.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</div>
